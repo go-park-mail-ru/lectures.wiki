@@ -15,7 +15,8 @@ go tool cover -func=cover.out2
 
 ## Удобные пакеты для тестов и тесткейсов
 
-### github.com/stretchr/testify/require
+<details>
+    <summary>github.com/stretchr/testify/require </summary>
 
 [godoc](https://godoc.org/github.com/stretchr/testify/require)
 
@@ -31,7 +32,6 @@ if err != nil {
 if got != expected {
     t.Fatalf("expected (%v), got (%v)", expected, got)
 }
-
 // можно писать вот так
 got, err := someFoo(arg1, arg2)
 require.NoError(t, err, "unexpected error while doing someFoo")
@@ -43,19 +43,21 @@ require.Equal(t, expected, got)
 
 ``` go
     TestCheckSessionRequestHeaders/simple: check_session_test.go:124: 
-        	Error Trace:	check_session_test.go:124
-        	Error:      	Not equal: 
-        	            	expected: http.Header{"Cookie":[]string{"cookie"}, "Referer":[]string{"http://mail.ru/me"}, "User-Agent":[]string{"ua"}, "X-Real-Ip":[]string{"ip"}}
-        	            	actual  : http.Header{"Cookie":[]string{"cookie"}, "Referer":[]string{"http://mail.ru/me"}, "User-Agent":[]string{"ua"}, "X-Real-Ip":[]string{"i1p"}}
-        	            	
-        	            	Diff:
-        	            	--- Expected
-        	            	+++ Actual
-        	            	@@ -11,3 +11,3 @@
-        	            	  (string) (len=9) "X-Real-Ip": ([]string) (len=1) {
-        	            	-  (string) (len=2) "ip"
-        	            	+  (string) (len=3) "i1p"
-        	            	  }
-        	Test:       	TestCheckSessionRequestHeaders/simple
+            Error Trace:	check_session_test.go:124
+            Error:      	Not equal: 
+                            expected: http.Header{"Cookie":[]string{"cookie"}, "Referer":[]string{"http://mail.ru/me"}, "User-Agent":[]string{"ua"}, "X-Real-Ip":[]string{"ip"}}
+                            actual  : http.Header{"Cookie":[]string{"cookie"}, "Referer":[]string{"http://mail.ru/me"}, "User-Agent":[]string{"ua"}, "X-Real-Ip":[]string{"i1p"}}
+                            
+                            Diff:
+                            --- Expected
+                            +++ Actual
+                            @@ -11,3 +11,3 @@
+                            (string) (len=9) "X-Real-Ip": ([]string) (len=1) {
+                            -  (string) (len=2) "ip"
+                            +  (string) (len=3) "i1p"
+                            }
+            Test:       	TestCheckSessionRequestHeaders/simple
     --- FAIL: TestCheckSessionRequestHeaders/simple (0.00s)
 ```
+</details>
+
